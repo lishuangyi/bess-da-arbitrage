@@ -1,0 +1,53 @@
+{
+  "model": "three_market",
+  "settings": {
+    "bids": "results/bidding/afrr_capacity_bids.parquet",
+    "end": "2026-11-22",
+    "fcr_margin_h": 0.25,
+    "lead": 2,
+    "paths": [
+      "mid_bid_rid"
+    ],
+    "profile": "isea.yaml",
+    "results_dir": "results/three_market_margin/m0.25",
+    "rl": false,
+    "start": "2023-01-01"
+  },
+  "upstream": {
+    "data/afrr/activated_qh_operational.parquet": "d9a14bb8bf7c57b7e4c8122ab4695c6f638c4125734cde3177f98a6576acdd7f",
+    "models/v2/xgb_forward_fold.pkl": "6ecc06544a734a51ce8c0df0e54b14f5a88b0ea543c0dcdfc3c161648795fa10",
+    "results/bidding/afrr_capacity_bids.parquet": "c2e00d3f428af9ae87f376e54dafc0dba40932eb66aa864fb1c654e6e737385e",
+    "two_market:run": "5ef4f620b2f9e1ad04ffa49d59191468d40becc2524dbf820e80fd1da7fab42f"
+  },
+  "steps": {
+    "all": {
+      "commit": "a5b5cc6f4a9e5697f853fccd03ae565f77ed7d77",
+      "code_dirty": false,
+      "finished": "2026-12-09T12:44:33"
+    }
+  },
+  "replayed": {
+    "mid_bid_rid": {
+      "first": "2023-01-01",
+      "last": "2026-11-22",
+      "days": 1413,
+      "arms": 4
+    }
+  },
+  "outputs": {
+    "fcr_k.parquet": "4b76f63fba3698edadc4fa037110c5b3a03271fa93d41de333024ab49fce5cea",
+    "maxt.csv": "99a5ef47a7b6683ad7b909932c3f389d70696bdb95f48b8052e578bd6a70878c",
+    "paired.csv": "197aa7bdcc301ff9a2aa8fa57251e1251e4597de843a3c9680bb594e0e80b896",
+    "plans/bid80.parquet": "0dae1d670efad0f9f39688851d1ec66afbac482ba241712955fca32c12235bac",
+    "plans/bid80_daily.parquet": "2226efefc587226103ef827a971bd1eebaf10b358b3dd9aca259dc16988413f9",
+    "plans/end_L100.parquet": "b814052ccf751cccf1cf083759c695cfcb7cc07c46b0a9625ab685204b851163",
+    "plans/end_L100_daily.parquet": "78ebc0376bd04da2b7e82851656b883aa87af95cc720e977cfead5f420541ed0",
+    "plans/fcr_blocks.parquet": "d55afcb956591f5b14ca7ca750f97052ec80bbcac4bd0764eefc8cc052b74be8",
+    "plans/fcr_blocks_daily.parquet": "668d24eeb7acee532f6b33f19d1c96783dd83daeb1b13cb5426ec5dcf374f28e",
+    "plans/fcr_share.parquet": "f27bf23e494af6009f954f493fce3c79c8e89b9f2e4bfe8174085a331dea93b2",
+    "plans/fcr_share_daily.parquet": "92cf5faf6e111d3d9a59e772704d9869613a04b78645526a2a5b2cf2ce9f7cc7",
+    "replay.parquet": "f9c98916da86b0b5c0df6df8a85464b181a4dd67d422f03605cf0b505b9d7795",
+    "replay_k_operational.parquet": "8b3e3d5c8a90eca7f18160fa9e17a958125c98f1acd59e19c35fb8ff93a25db0",
+    "summary.csv": "5899e28903101de794fe4825853a7f78cc14c9733c07efbaecb45939a430f671"
+  }
+}

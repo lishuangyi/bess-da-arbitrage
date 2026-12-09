@@ -5,14 +5,11 @@ import numpy as np
 import pytest
 
 from bess.core import calendar as cal
-from bess.core.contracts import Plan, Policy
 from bess.core.markets.day_ahead import DayAheadMarket
 from bess.forecasting.base import check_information
 from bess.forecasting.naive import SeasonalNaive
 from bess.input.prices import MarketData, PriceSeries
 from bess.milp.model import solve_schedule
-from bess.milp.policy import ForecastMILP, PerfectForesight
-from bess.output.backtest.engine import run_backtest
 
 DAYS = [dt.date(2025, 3, 30), dt.date(2025, 7, 1), dt.date(2025, 10, 26), dt.date(2026, 1, 5)]
 
@@ -64,48 +61,23 @@ def test_naive_forecast_invariant_to_future(mdata, day):
     assert np.all(a < 1e4)
 
 
-class SpyPolicy(Policy):
-    name = "spy"
-
-    def __init__(self):
-        self.seen = []
-
-    def plan(self, day, info, resolution, e_init, battery, market, oracle_prices=None):
-        assert oracle_prices is None
-        self.seen.append((day, info.latest_timestamp(), info.as_of_utc))
-        n = cal.expected_steps(day, cal.RESOLUTION_HOURS[resolution])
-        r = solve_schedule(np.zeros(n), cal.RESOLUTION_HOURS[resolution], battery, [market], e_init=e_init)
-        return Plan(r.schedule, r.solve_time_s, battery.e_final)
-
-
-def test_engine_passes_only_gate_closure_information(mdata, battery):
-    spy = SpyPolicy()
-    days = [dt.date(2026, 1, 3), dt.date(2026, 1, 4), dt.date(2026, 1, 5)]
-    run_backtest(spy, mdata, days, "quarterhour", battery, DayAheadMarket())
-    for day, latest, as_of in spy.seen:
-        assert as_of == cal.gate_closure_utc(day)
-        assert latest < cal.day_start_utc(day)
-
-
 def test_forecast_schedule_invariant_to_realised_prices(mdata, battery):
-    """Changing the realised prices of D (and later) must change settlement, not the schedule."""
-    days = [dt.date(2026, 1, 10)]
-    pol = ForecastMILP(SeasonalNaive())
-    a = run_backtest(pol, mdata, days, "quarterhour", battery, DayAheadMarket())
-    pert = perturbed_from(mdata, days[0], value=500.0)
-    b = run_backtest(pol, pert, days, "quarterhour", battery, DayAheadMarket())
-    for col in ("discharge_mwh", "charge_mwh", "e_end_mwh"):
-        assert a[col][0] == pytest.approx(b[col][0], abs=1e-9)
-    assert a["revenue_eur"][0] != pytest.approx(b["revenue_eur"][0])
+    """The schedule of D comes from the gate-closure forecast: changing the realised prices of D and later
+    changes its settlement, never the schedule."""
+    day = dt.date(2026, 1, 10)
+    t = cal.gate_closure_utc(day)
+    out = []
+    for data in (mdata, perturbed_from(mdata, day, value=500.0)):
+        f = SeasonalNaive().predict(day, data.known_at(t), "quarterhour")
+        r = solve_schedule(f, 0.25, battery, [DayAheadMarket()], e_init=battery.e_init)
+        out.append((r.schedule, DayAheadMarket().settle(r.schedule, data.quarterhour.day_prices(day))))
+    (s1, v1), (s2, v2) = out
+    assert np.array_equal(s1.p_ch, s2.p_ch) and np.array_equal(s1.p_dis, s2.p_dis)
+    assert not np.allclose(v1, v2)
 
 
-def test_oracle_only_for_perfect_foresight(mdata, battery):
-    assert PerfectForesight.uses_oracle and not ForecastMILP.uses_oracle
-    d = run_backtest(PerfectForesight(), mdata, [dt.date(2026, 1, 10)], "quarterhour", battery, DayAheadMarket())
-    assert d["violations"][0] == 0
 
-
-# ---------------------------------------------------------------- M2: XGB and rolling MILP
+# ---------------------------------------------------------------- XGB forecaster
 
 @pytest.fixture(scope="module")
 def small_xgb(mdata):
@@ -130,7 +102,7 @@ def test_xgb_forecast_invariant_to_future(mdata, small_xgb, day):
     a = small_xgb.predict(day, mdata.known_at(t), res)
     b = small_xgb.predict(day, perturbed_from(mdata, day).known_at(t), res)
     assert np.array_equal(a, b) and len(a) == cal.expected_steps(day, cal.RESOLUTION_HOURS[res])
-    # horizon 2 (the day after D, used by the rolling MILP) with the same information set
+    # horizon 2 (the day after D) with the same information set
     nxt = day + dt.timedelta(days=1)
     a2 = small_xgb.predict(nxt, mdata.known_at(t), res)
     b2 = small_xgb.predict(nxt, perturbed_from(mdata, day).known_at(t), res)
@@ -147,21 +119,6 @@ def test_xgb_training_does_not_use_days_after_train_end(mdata):
     X1, y1 = dataset(mdata.hour.truncated_before(cut), train, 1)
     X2, y2 = dataset(perturbed_from(mdata, dt.date(2025, 5, 1)).hour.truncated_before(cut), train, 1)
     assert np.array_equal(X1, X2) and np.array_equal(y1, y2)
-
-
-def test_rolling_schedule_invariant_to_realised_prices(mdata, battery, small_xgb):
-    from bess.milp.rolling import RollingMILP
-
-    days = [dt.date(2026, 1, 10), dt.date(2026, 1, 11)]
-    pol = RollingMILP(small_xgb)
-    a = run_backtest(pol, mdata, days, "quarterhour", battery, DayAheadMarket())
-    # perturb D+1 (= second day) onwards: the 48 h plan for D sees only forecasts of D+1,
-    # never its realised prices; the plan for D+1 sees only data up to D.
-    b = run_backtest(pol, perturbed_from(mdata, days[1], value=500.0), days, "quarterhour", battery,
-                     DayAheadMarket())
-    for col in ("discharge_mwh", "charge_mwh", "e_end_mwh"):
-        assert np.allclose(a[col].to_numpy(), b[col].to_numpy(), atol=1e-9)
-    assert (a["violations"] == 0).all()
 
 
 def test_days_with_missing_gate_closure_inputs_are_excluded(mdata):
@@ -201,7 +158,7 @@ def test_multi_segment_split(mdata):
     assert res == "quarterhour" and len(v) == 31
 
 
-# ---------------------------------------------------------------- forward-chaining RL training forecasts
+# ---------------------------------------------------------------- forward-fold forecaster (the models' forecaster)
 
 def test_forward_fold_forecasts_use_only_earlier_years(mdata):
     """A day of year y is forecast by a model fitted on earlier years only; lags stay <= T-1.

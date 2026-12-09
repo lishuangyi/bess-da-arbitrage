@@ -1,4 +1,4 @@
-# Battery of the ISEA Battery Revenue Index (2 h system), used by the v2 ISEA profile (configs/v2_isea.yaml).
+# Battery of the ISEA Battery Revenue Index (2 h system), used by the battery and market profile of both models (configs/isea.yaml).
 # Units: MW, MWh, EUR. Source: battery-charts.de methodology and the published wholesale code.
 p_max_mw: 1.0
 e_max_mwh: 2.0

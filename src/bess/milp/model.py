@@ -189,12 +189,14 @@ class MILPResult:
     status: int
     message: str
     terminal_eur: float = 0.0  # terminal-value part of `objective` (0 without a terminal value)
+    market_vars: dict | None = None  # values of the markets' own variables (e.g. "y_fcr": FCR offer per block)
 
 
 def solve_schedule(prices, dt_h: float, battery: Battery, markets: list[Market] | None = None,
                    e_init: float | None = None, e_final: float | None = "default",
                    hold_steps: int = 1, time_limit: float | None = 60.0,
-                   day_steps: list[int] | None = None, terminal: TerminalValue | None = None) -> MILPResult:
+                   day_steps: list[int] | None = None, terminal: TerminalValue | None = None,
+                   e_final_range: tuple[float, float] | None = None) -> MILPResult:
     """Solve the scheduling MILP over len(prices) steps.
 
     e_final="default" -> battery.e_final; None -> free terminal SoC.
@@ -214,6 +216,10 @@ def solve_schedule(prices, dt_h: float, battery: Battery, markets: list[Market] 
         raise ValueError("a terminal value needs a free end SoC (e_final=None)")
     lp = LinearProgram()
     add_battery(lp, ctx, e0, eT, day_steps)
+    if e_final_range is not None:                     # end SoC within [lo, hi] (free terminal otherwise)
+        if eT is not None:
+            raise ValueError("e_final_range needs a free end SoC (e_final=None)")
+        lp.add_row([(lp.idx("e", n), 1.0)], float(e_final_range[0]), float(e_final_range[1]))
     if terminal is not None:
         add_terminal_value(lp, n, terminal)
     for m in markets:
@@ -242,7 +248,10 @@ def solve_schedule(prices, dt_h: float, battery: Battery, markets: list[Market] 
             term = float(terminal.values_eur[k])
             if abs(e[-1] - terminal.levels_mwh[k]) > 1e-6:
                 raise RuntimeError(f"end energy {e[-1]:.6f} differs from chosen level {terminal.levels_mwh[k]}")
-    return MILPResult(Schedule(p_ch, p_dis, e, dt_h), -float(res.fun), t, int(res.status), str(res.message), term)
+    own = {"p_ch", "p_dis", "e", "u", "z_end"}
+    extra = {k: np.round(x[s], 9) for k, s in lp.blocks.items() if k not in own}
+    return MILPResult(Schedule(p_ch, p_dis, e, dt_h), -float(res.fun), t, int(res.status), str(res.message), term,
+                      extra or None)
 
 
 def energy_trajectory(p_ch, p_dis, dt_h: float, battery: Battery, e0: float) -> np.ndarray:

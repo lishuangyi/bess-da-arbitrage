@@ -10,8 +10,7 @@ holidays (what the forecaster was built with). Other settings are rejected expli
 rather than silently mis-timed.
 
 Multi-market inputs: `load_inputs(target, as_of_utc, exogenous)` returns the information set of several markets at
-one decision instant, each filtered with its own publication rule. Forecasters that use other markets consume it
-(`bess.forecasting.multimarket`).
+one decision instant, each filtered with its own publication rule (for forecasters that use other markets).
 """
 from __future__ import annotations
 

@@ -61,34 +61,21 @@ def experiment_config(name: str | Path = "experiment.yaml") -> dict:
     return load_yaml(name)
 
 
-def results_dir(cfg: dict) -> Path:
-    return REPO_ROOT / cfg["backtest"]["results_dir"]
-
-
 def models_dir(cfg: dict) -> Path:
     return REPO_ROOT / cfg.get("models_dir", "models")
 
 
-# --------------------------------------------------------------------------- v2 profiles (configs/v2*.yaml)
+# --------------------------------------------------------------------------- battery and market profile (configs/isea.yaml)
 
-def v2_config(name: str = "v2.yaml") -> tuple[dict, dict]:
-    """(v2 profile, its base experiment config)."""
-    v2 = load_yaml(name)
-    return v2, experiment_config(v2["base_config"])
-
-
-def v2_battery(v2: dict) -> Battery:
-    return Battery.from_yaml(v2.get("battery", "battery.yaml"))
+def profile_config(name: str = "isea.yaml") -> tuple[dict, dict]:
+    """(profile, its base experiment config: market, data source, gate closure)."""
+    prof = load_yaml(name)
+    return prof, experiment_config(prof["base_config"])
 
 
-def forecaster_path(v2: dict) -> Path:
-    return REPO_ROOT / v2.get("forecaster", "models/v2/xgb_forward_fold.pkl")
+def profile_battery(prof: dict) -> Battery:
+    return Battery.from_yaml(prof.get("battery", "battery.yaml"))
 
 
-def add_v2_config_arg(ap) -> None:
-    ap.add_argument("--config", default="v2.yaml",
-                    help="v2 profile in configs/: v2.yaml (project battery) or v2_isea.yaml (ISEA index battery)")
-
-
-def v2_dir(v2: dict, key: str) -> Path:
-    return REPO_ROOT / (v2[key] if key != "cache" else v2["cache"]["dir"])
+def forecaster_path(prof: dict) -> Path:
+    return REPO_ROOT / prof.get("forecaster", "models/v2/xgb_forward_fold.pkl")

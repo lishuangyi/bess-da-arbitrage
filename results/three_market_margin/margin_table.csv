@@ -1,0 +1,17 @@
+arm,net_k0,days,net_k1,band_exit_pct,band_exit_10kwh_pct,fcr_short_kwh_day,fcr_margin_h,run
+bid80|m50,467.045,1091,420.347,32.302,24.729,0.008,0.000,results/three_market_margin/m0.0
+end_L100|sv75_0.3,580.705,1091,532.856,4.033,3.293,0.000,0.000,results/three_market_margin/m0.0
+fcr_blocks|sv75_0.3,512.481,1091,481.135,30.478,23.692,0.000,0.000,results/three_market_margin/m0.0
+fcr_share|sv75_0.3,518.869,1091,491.479,8.060,4.761,0.000,0.000,results/three_market_margin/m0.0
+bid80|m50,465.563,1091,428.451,1.121,0.854,0.000,0.125,results/three_market_margin/m0.125
+end_L100|sv75_0.3,580.512,1091,533.453,0.266,0.231,0.000,0.125,results/three_market_margin/m0.125
+fcr_blocks|sv75_0.3,515.588,1091,490.469,0.594,0.391,0.000,0.125,results/three_market_margin/m0.125
+fcr_share|sv75_0.3,518.729,1091,492.158,0.059,0.033,0.000,0.125,results/three_market_margin/m0.125
+bid80|m50,466.788,1091,429.881,0.265,0.219,0.000,0.250,results/three_market_margin/m0.25
+end_L100|sv75_0.3,580.155,1091,532.069,0.000,0.000,0.000,0.250,results/three_market_margin/m0.25
+fcr_blocks|sv75_0.3,513.479,1091,488.234,0.059,0.051,0.000,0.250,results/three_market_margin/m0.25
+fcr_share|sv75_0.3,515.092,1091,488.905,0.117,0.095,0.000,0.250,results/three_market_margin/m0.25
+bid80|m50,467.398,1091,430.418,0.118,0.105,0.000,0.375,results/three_market_margin/m0.375
+end_L100|sv75_0.3,580.317,1091,532.016,0.000,0.000,0.000,0.375,results/three_market_margin/m0.375
+fcr_blocks|sv75_0.3,513.380,1091,488.173,0.098,0.084,0.000,0.375,results/three_market_margin/m0.375
+fcr_share|sv75_0.3,515.957,1091,489.464,0.093,0.070,0.000,0.375,results/three_market_margin/m0.375

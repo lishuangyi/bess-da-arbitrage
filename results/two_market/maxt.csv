@@ -1,0 +1,13 @@
+control,mean,se,lb_pointwise,c_maxt,lb_adjusted,days,segment,passes,candidate,path,k
+bid80|m50,79.316,5.768,68.446,2.453,65.167,1413,all,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|m75,49.366,4.008,41.898,2.453,39.535,1413,all,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|sv75_0.3,37.460,4.043,29.967,2.453,27.544,1413,all,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+end_L100|sv75_0.3,-13.138,2.933,-19.323,2.453,-20.333,1413,all,false,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+bid80|m50,87.390,7.147,73.451,2.422,70.083,1091,dev,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|m75,59.782,4.569,51.192,2.422,48.718,1091,dev,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|sv75_0.3,50.119,4.536,41.600,2.422,39.133,1091,dev,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+end_L100|sv75_0.3,-17.246,3.599,-25.011,2.422,-25.963,1091,dev,false,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+bid80|m50,51.957,6.971,38.968,2.499,34.533,322,val,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|m75,14.072,5.356,4.572,2.499,0.685,322,val,true,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+end_L100|sv75_0.3,0.781,3.699,-5.530,2.499,-8.464,322,val,false,rl_fqi|sv75_0.3,mid_bid_rid,0.000
+learned|sv75_0.3,-5.430,4.592,-14.740,2.499,-16.908,322,val,false,rl_fqi|sv75_0.3,mid_bid_rid,0.000

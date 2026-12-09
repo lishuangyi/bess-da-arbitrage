@@ -1,0 +1,11 @@
+# Three-market model (FCR + aFRR capacity + day-ahead): run settings of python -m bess three-market
+# (bess.models.three_market). The K calibration reads the two-market results (configs/two_market.yaml).
+profile: isea.yaml                 # ISEA index battery, German DA prices, forward-fold XGB price forecaster
+start: "2023-01-01"
+end: "2026-11-22"
+bids: results/bidding/afrr_capacity_bids.parquet
+results_dir: results/three_market
+paths: [mid_bid_rid, mid_bid]         # recovery at the intraday index ID-AEP (primary), at the DA price
+lead: 2
+n_procs: 6
+fcr_margin_h: 0.125                   # FCR planning margin (h x P_VL inside the PQ band), chosen by `three-market margin` (results/three_market_margin/)

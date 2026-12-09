@@ -1,0 +1,10 @@
+# Battery and market profile of both models (configs/two_market.yaml, configs/three_market.yaml): the ISEA index
+# battery on the German day-ahead market. Dates are local delivery days (Europe/Berlin), inclusive; the market
+# switched to 15-min products on qh_market_start (configs/experiment.yaml), every day uses its native resolution.
+base_config: experiment.yaml       # data source, gate closure and publication times
+battery: battery_isea.yaml         # 1 MW / 2 MWh, SoC 0-100 %, 95 % each way
+forecaster: models/v2/xgb_forward_fold.pkl   # forward-fold XGB (python -m bess train xgb), not committed
+forecast_shape: ramp               # 15-min values: hourly forecast + slope-driven quarter-hour shape ("ffill": repeated)
+
+periods:
+  cache: {start: "2020-01-01", end: latest}   # days with prices; a day without a forecast model is skipped

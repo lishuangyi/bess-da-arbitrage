@@ -13,7 +13,7 @@ import datetime as dt
 import time
 
 from bess.core import calendar as cal
-from bess.core.config import experiment_config, forecaster_path, models_dir, v2_config
+from bess.core.config import experiment_config, forecaster_path, models_dir, profile_config
 from bess.forecasting.forward_fold import ForwardFoldXGB
 from bess.forecasting.xgb import XGBForecaster
 from bess.input.prices import MarketData, load_market_data
@@ -51,11 +51,28 @@ def get_forward_fold(v2: dict, data: MarketData, years: list[int], refit: bool =
     return fc
 
 
+def gate_forecaster(v2: dict, base_fc: ForwardFoldXGB | None = None, qh_start: dt.date | None = None):
+    """The price forecaster a v2 profile schedules with: the forward-fold XGB (hourly), its 15-min values shaped as
+    the profile's `forecast_shape` says. "ramp" (default since 2026-12-02): each quarter hour of an hour gets a
+    deviation from the hourly forecast that depends on the forecast slopes into and out of the hour, fitted on
+    the last 56 published 15-min days. "ffill": the hourly value repeated."""
+    from bess.forecasting.qh_shape import QHShapeForecaster
+    from bess.input.markets import resolve_market
+
+    fc = base_fc if base_fc is not None else ForwardFoldXGB.load(forecaster_path(v2))
+    shape = v2.get("forecast_shape", "ffill")
+    if shape == "ffill":
+        return fc
+    if qh_start is None:
+        qh_start = resolve_market(experiment_config(v2["base_config"])).qh_start_date
+    return QHShapeForecaster(fc, shape, qh_start)
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kind", choices=["forward-fold", "single"], default="forward-fold")
     ap.add_argument("--config", default=None,
-                    help="forward-fold: v2 profile (default v2.yaml); single: experiment config (default experiment.yaml)")
+                    help="forward-fold: profile (default isea.yaml); single: experiment config (default experiment.yaml)")
     ap.add_argument("--out", default=None, help="forward-fold only: write the models here instead of the profile path")
     args = ap.parse_args(argv)
     if args.kind == "single":
@@ -66,7 +83,7 @@ def main(argv: list[str] | None = None) -> None:
 
     from bess.input.periods import period_days_res
 
-    v2, base = v2_config(args.config or "v2.yaml")
+    v2, base = profile_config(args.config or "isea.yaml")
     data = load_market_data(base)
     days_res, _ = period_days_res(v2, base, data, "cache")
     # every year of the cache period, plus the year of the next delivery day, so that an ex-ante forecast right after

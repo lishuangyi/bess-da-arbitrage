@@ -27,3 +27,21 @@ def mdata() -> MarketData:
 @pytest.fixture(scope="session")
 def battery() -> Battery:
     return Battery.from_yaml()
+
+
+def _model_configs(tmp_path, **two_over):
+    """Configs of both models writing to tmp_path (absolute paths), the three-market one reading this two-market."""
+    import yaml
+
+    from bess.core.config import load_yaml
+    two = {**load_yaml("two_market.yaml"), "results_dir": str(tmp_path / "two"), **two_over}
+    three = {**load_yaml("three_market.yaml"), "results_dir": str(tmp_path / "three"),
+             "two_market_config": str(tmp_path / "two.yaml")}
+    for n, c in (("two", two), ("three", three)):
+        (tmp_path / f"{n}.yaml").write_text(yaml.safe_dump(c))
+    return tmp_path / "two.yaml", tmp_path / "three.yaml"
+
+
+@pytest.fixture
+def model_configs():
+    return _model_configs

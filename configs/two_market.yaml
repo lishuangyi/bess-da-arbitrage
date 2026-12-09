@@ -1,0 +1,9 @@
+# Two-market model (aFRR capacity + day-ahead): run settings of python -m bess two-market (bess.models.two_market).
+profile: isea.yaml                 # ISEA index battery, German DA prices, forward-fold XGB price forecaster
+start: "2023-01-01"                   # first day with learned capacity bids (walk-forward from 2023 Q1)
+end: "2026-11-22"
+bids: results/bidding/afrr_capacity_bids.parquet
+results_dir: results/two_market
+paths: [mid_bid_rid, mid_bid]         # recovery at the intraday index ID-AEP (primary), at the DA price
+lead: 2                               # recovery orders 2 quarter hours ahead
+n_procs: 6

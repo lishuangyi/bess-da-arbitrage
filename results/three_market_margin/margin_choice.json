@@ -1,0 +1,17 @@
+{
+  "fcr_margin_h": 0.125,
+  "tolerance_met": true,
+  "rule": "smallest margin with fcr_share|sv75_0.3 band_exit_10kwh_pct <= 1.0 on 2023-01-01..2025-12-31, else the largest",
+  "grid": [
+    0.0,
+    0.125,
+    0.25,
+    0.375
+  ],
+  "runs": {
+    "results/three_market_margin/m0.0": "02cf9df9b14d5143472658a7e4881282a1f877ac9dbf350bbed8ddfd95901300",
+    "results/three_market_margin/m0.125": "e19079a2aabb7f0a8d57f0fefe3b0f1f12e6cae9a20b40b5c18e9131b9c4c046",
+    "results/three_market_margin/m0.25": "40e2b1d11b809fc002b80d098cf8dad8a64260f60446842569b2fcd06f5653ba",
+    "results/three_market_margin/m0.375": "c688186da568c8a9d997bf6ccad71785932dbd39939ac06140da16b51a09b92c"
+  }
+}

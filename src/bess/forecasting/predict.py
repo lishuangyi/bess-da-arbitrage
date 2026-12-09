@@ -1,6 +1,6 @@
 """Gate-closure price forecast of one delivery day (what the scheduler would have seen).
 
-Usage: python -m bess forecast [--config v2_isea.yaml] [--day YYYY-MM-DD] [--model PATH] [--out CSV]
+Usage: python -m bess forecast [--config isea.yaml] [--day YYYY-MM-DD] [--model PATH] [--out CSV]
 The information set is cut at the gate closure of the day (D-1 12:00 local, prices published by then only), the
 forward-fold XGB model of the decision year forecasts the day at its native resolution. Without --day the next
 delivery day after the latest cached prices is forecast (an ex-ante forecast); for a past day the realised prices
@@ -16,8 +16,9 @@ import numpy as np
 import polars as pl
 
 from bess.core import calendar as cal
-from bess.core.config import REPO_ROOT, forecaster_path, v2_config
+from bess.core.config import REPO_ROOT, forecaster_path, profile_config
 from bess.forecasting.forward_fold import ForwardFoldXGB
+from bess.forecasting.train import gate_forecaster
 from bess.input.markets import resolve_market
 from bess.input.prices import load_market_data
 
@@ -27,9 +28,8 @@ def forecast_day(v2: dict, base: dict, day: dt.date, model_path: Path | None = N
     data = load_market_data(spec)
     path = model_path or forecaster_path(v2)
     if not Path(path).exists():
-        raise SystemExit(f"{path} missing - fit it with `python -m bess train xgb` "
-                         "(or `python -m bess cache reward`, which fits it if missing)")
-    fc = ForwardFoldXGB.load(path)
+        raise SystemExit(f"{path} missing - fit it with `python -m bess train xgb`")
+    fc = gate_forecaster(v2, ForwardFoldXGB.load(path), spec.qh_start_date)
     res = "quarterhour" if day >= spec.qh_start_date else "hour"
     info = data.known_at(spec.gate_closure_utc(day), spec.publication_local)
     try:
@@ -52,12 +52,12 @@ def forecast_day(v2: dict, base: dict, day: dt.date, model_path: Path | None = N
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--config", default="v2_isea.yaml", help="v2 profile (market and forecaster), default v2_isea.yaml")
+    ap.add_argument("--config", default="isea.yaml", help="profile (market and forecaster), default isea.yaml")
     ap.add_argument("--day", default=None, help="delivery day (default: the day after the latest cached prices)")
     ap.add_argument("--model", default=None, help="forward-fold model pickle (default: the profile's forecaster)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
-    v2, base = v2_config(args.config)
+    v2, base = profile_config(args.config)
     spec = resolve_market(base)
     if args.day:
         day = cal.to_date(args.day)

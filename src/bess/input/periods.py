@@ -60,7 +60,8 @@ def all_split_days(cfg: dict, data: MarketData, period: str) -> list:
 
 
 def period_days_res(v2: dict, base_cfg: dict, data: MarketData, period: str) -> tuple[list[tuple], dict]:
-    """[(day, resolution)] of the evaluable days of a v2 period, and a note with excluded days."""
+    """[(day, resolution)] of the evaluable days of a profile period (configs/isea.yaml), and a note with excluded
+    days."""
     from bess.input.markets import resolve_market
 
     p = v2["periods"][period]

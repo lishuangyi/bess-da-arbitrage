@@ -3,16 +3,12 @@ import dataclasses
 import datetime as dt
 import importlib
 
-import numpy as np
 import pytest
 
 from bess import cli
 from bess.core import calendar as cal
-from bess.core.config import experiment_config, v2_config
-from bess.forecasting.multimarket import MarketForecaster, SingleMarketAdapter
-from bess.forecasting.naive import SeasonalNaive
+from bess.core.config import experiment_config, profile_config
 from bess.input.markets import (
-    MarketInputs,
     get_market,
     load_inputs,
     registry,
@@ -34,7 +30,7 @@ def test_registry_keeps_the_previous_data_settings():
 def test_configs_resolve_to_their_market():
     assert resolve_market(experiment_config("experiment.yaml")).id == "de_lu"
     assert resolve_market(experiment_config("experiment_at.yaml")).id == "at"
-    v2, base = v2_config("v2_isea.yaml")
+    v2, base = profile_config("isea.yaml")
     assert resolve_market(v2).id == "de_lu" and resolve_market(base).id == "de_lu"
     for name in ("experiment.yaml", "experiment_at.yaml"):
         cfg = experiment_config(name)
@@ -73,19 +69,6 @@ def test_load_inputs_cuts_every_market_at_the_same_instant(mdata):
         assert inp[mid].latest_timestamp() >= cal.day_start_utc(day - dt.timedelta(days=1))
 
 
-def test_single_market_adapter_matches_the_forecaster_and_refuses_exogenous(mdata):
-    day = dt.date(2025, 11, 12)
-    gc = cal.gate_closure_utc(day)
-    fc = SingleMarketAdapter(SeasonalNaive())
-    assert isinstance(fc, MarketForecaster)
-    own = load_inputs("de_lu", gc, data={"de_lu": mdata})
-    np.testing.assert_array_equal(fc.predict_market(day, own, "quarterhour"),
-                                  SeasonalNaive().predict(day, mdata.known_at(gc), "quarterhour"))
-    both = MarketInputs("de_lu", gc, {"de_lu": own["de_lu"], "at": own["de_lu"]})
-    with pytest.raises(NotImplementedError):
-        fc.predict_market(day, both, "quarterhour")
-
-
 @pytest.mark.parametrize("key", cli.available_commands())
 def test_every_command_resolves_and_has_help(key, capsys):
     for mod in cli.COMMANDS[key][0]:
@@ -95,6 +78,11 @@ def test_every_command_resolves_and_has_help(key, capsys):
     if key == ("markets", None):
         cli.run_command(["markets"])
         assert "de_lu" in capsys.readouterr().out
+        return
+    if key == ("models", None):
+        cli.run_command(["models"])
+        out = capsys.readouterr().out
+        assert "two_market" in out and "three_market" in out and "needs two_market" in out
         return
     with pytest.raises(SystemExit) as e:
         cli.run_command(tokens)
@@ -107,13 +95,13 @@ def test_unknown_commands_and_pipelines(capsys):
         cli.run_command(["train"])
     with pytest.raises(SystemExit, match="unknown command"):
         cli.run_command(["frobnicate"])
-    cli.main(["pipeline", "v2", "--config", "v2_isea.yaml", "--dry-run"])
+    cli.main(["pipeline", "models", "--dry-run"])
     out = capsys.readouterr().out
-    assert "python -m bess train fqi --config v2_isea.yaml" in out
+    assert out.index("bids walkforward") < out.index("two-market all") < out.index("three-market all")
     cli.main(["pipeline", "data", "--config", "experiment_at.yaml", "--dry-run"])
     assert "python -m bess download --config experiment_at.yaml" in capsys.readouterr().out
     with pytest.raises(SystemExit, match="takes no --config"):
-        cli.main(["pipeline", "isea", "--config", "v2.yaml", "--dry-run"])
+        cli.main(["pipeline", "models", "--config", "isea.yaml", "--dry-run"])
     for name, (_, steps) in cli.available_pipelines().items():
         for tokens, _ in steps:
             sub = tokens[1] if len(tokens) > 1 and (tokens[0], tokens[1]) in cli.COMMANDS else None
@@ -125,3 +113,32 @@ def test_commands_of_missing_packages_are_hidden(monkeypatch, capsys):
     assert ("experiment", "absent") not in cli.available_commands()
     cli.main([])
     assert "absent" not in capsys.readouterr().out
+
+
+def test_models_come_from_the_registry(monkeypatch, capsys):
+    from bess.models import cli_name, modules
+    for n in modules():
+        assert (cli_name(n), None) in cli.COMMANDS and cli.COMMANDS[(cli_name(n), None)][0] == (f"bess.models.{n}",)
+    steps = [t for t, _ in cli.PIPELINES["models"][1]]
+    assert steps[2:] == [[cli_name(n), "all"] for n in modules()]
+    called = {}
+    monkeypatch.setattr(modules()["three_market"], "main", lambda argv: called.setdefault("argv", argv))
+    cli.main(["run", "--model", "three-market", "evaluate", "--set", "fcr_margin_h=0.1"])
+    assert called["argv"] == ["evaluate", "--set", "fcr_margin_h=0.1"]
+    with pytest.raises(SystemExit, match="needs --model"):
+        cli.main(["run", "all"])
+    with pytest.raises(SystemExit):
+        cli.main(["run", "--model", "four_market", "all"])
+
+
+def test_a_model_may_not_take_a_built_in_command_name(monkeypatch):
+    import types
+
+    import bess.models as models
+    fake = types.SimpleNamespace(MODEL=types.SimpleNamespace(summary="clash", requires=[]), main=lambda argv: None)
+    monkeypatch.setattr(models, "modules", lambda: {"bids": fake})
+    with pytest.raises(RuntimeError, match="clashes with the built-in command 'bids'"):
+        cli._model_commands()
+    monkeypatch.setattr(models, "modules", lambda: {"pipeline": fake})
+    with pytest.raises(RuntimeError, match="clashes"):
+        cli._model_commands()
