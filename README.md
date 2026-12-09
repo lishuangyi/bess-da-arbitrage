@@ -1,5 +1,10 @@
 # Reinforcement Learning over a MILP for a Battery on German FCR, aFRR and Day-Ahead Markets
 
+[![ci](https://img.shields.io/github/actions/workflow/status/lishuangyi/bess-da-arbitrage/ci.yml?branch=main&label=ci&logo=github)](https://github.com/lishuangyi/bess-da-arbitrage/actions/workflows/ci.yml)
+[![python](https://img.shields.io/badge/python-3.12-blue)](pyproject.toml)
+[![env](https://img.shields.io/badge/env-uv-7e3ff2)](https://docs.astral.sh/uv/)
+[![license](https://img.shields.io/badge/license-MIT-97ca00)](LICENSE)
+
 `bess` is a Python package that plans a 1 MW / 2 MWh battery on the German FCR, aFRR and day-ahead (DA) markets
 and replays the delivery second by second. A MILP plans each delivery day, but it sees only that day: energy left at
 midnight is worth nothing to it, so it empties the battery almost every night. A **fitted-Q-iteration (FQI) value
