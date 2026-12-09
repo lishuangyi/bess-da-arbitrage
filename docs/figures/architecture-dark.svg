@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1024 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-dark-title architecture-dark-desc">
+<title id="architecture-dark-title">System architecture</title>
+<desc id="architecture-dark-desc">Published market data feeds the price forecast and learned capacity bids; the FQI day-end value layer, fitted offline on one-day replays, sets each day&#x27;s end level for the gate-order MILP; the plan is scored in a second-by-second delivery replay with realised data and a cash ledger.</desc>
+<defs>
+<marker id="arrow-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#9da7b3"/></marker>
+<marker id="arrow-rl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#fb923c"/></marker>
+<marker id="arrow-data" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#60a5fa"/></marker>
+<marker id="arrow-plan" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#a78bfa"/></marker>
+<marker id="arrow-replay" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#34d399"/></marker>
+<marker id="arrow-ml" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#22d3ee"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#0d1117"/>
+<path d="M232,216 H302" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-data)"/>
+<path d="M504,216 H574" fill="none" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrow-ml)"/>
+<path d="M768,216 H822" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrow-plan)"/>
+<path d="M912.0,112 V166" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-data)"/>
+<rect x="931.5" y="131.0" width="65" height="16" rx="2" fill="#0d1117"/>
+<text x="964.0" y="143.5" fill="#60a5fa" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">REALISED</text>
+<path d="M912.0,264 V326" fill="none" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow-replay)"/>
+<rect x="931.0" y="287.0" width="78" height="16" rx="2" fill="#0d1117"/>
+<text x="970.0" y="299.5" fill="#34d399" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">CASH FLOWS</text>
+<path d="M140.0,264 V326" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-data)"/>
+<rect x="153.5" y="287.0" width="85" height="16" rx="2" fill="#0d1117"/>
+<text x="196.0" y="299.5" fill="#60a5fa" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PAST PRICES</text>
+<path d="M824,56 H28 Q20,56 20,64 V376 Q20,384 28,384 H46" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-data)"/>
+<rect x="470.5" y="29" width="131" height="16" rx="2" fill="#0d1117"/>
+<text x="536.0" y="41.5" fill="#60a5fa" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PAST REALISED DATA</text>
+<path d="M232,244 H260.0 Q268.0,244 268.0,252 V344 Q268.0,352 276.0,352 H302" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-data)"/>
+<path d="M232,400 H302" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-rl)"/>
+<rect x="239.0" y="407" width="58" height="16" rx="2" fill="#0d1117"/>
+<text x="268.0" y="419.5" fill="#fb923c" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">Q MODEL</text>
+<path d="M504,376 H664.0 Q672.0,376 672.0,368 V266" fill="none" stroke="#fb923c" stroke-width="2.4" marker-end="url(#arrow-rl)"/>
+<rect x="532.0" y="349" width="104" height="16" rx="2" fill="#0d1117"/>
+<text x="584.0" y="361.5" fill="#fb923c" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">DAY-END TARGET</text>
+<rect x="824" y="16" width="176" height="96" rx="8" fill="#0d1117"/>
+<rect x="824" y="16" width="176" height="96" rx="8" fill="#0f1c2e" stroke="#60a5fa" stroke-width="1.4"/>
+<rect x="834" y="26" width="38" height="16" rx="2" fill="#60a5fa"/>
+<text x="853.0" y="37.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+<text x="912.0" y="64" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Realised data</text>
+<text x="912.0" y="84" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1 s frequency</text>
+<text x="912.0" y="100" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">activations · ID-AEP</text>
+<rect x="48" y="168" width="184" height="96" rx="8" fill="#0d1117"/>
+<rect x="48" y="168" width="184" height="96" rx="8" fill="#0f1c2e" stroke="#60a5fa" stroke-width="1.4"/>
+<rect x="58" y="178" width="38" height="16" rx="2" fill="#60a5fa"/>
+<text x="77.0" y="189.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+<text x="140.0" y="216" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Market data</text>
+<text x="140.0" y="236" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">DA · FCR · aFRR results</text>
+<text x="140.0" y="252" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">published before gate</text>
+<rect x="304" y="168" width="200" height="96" rx="8" fill="#0d1117"/>
+<rect x="304" y="168" width="200" height="96" rx="8" fill="#0b2229" stroke="#22d3ee" stroke-width="1.4"/>
+<rect x="314" y="178" width="25" height="16" rx="2" fill="#22d3ee"/>
+<text x="326.5" y="189.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">ML</text>
+<text x="404.0" y="216" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Forecast &amp; bids</text>
+<text x="404.0" y="236" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">XGBoost DA price</text>
+<text x="404.0" y="252" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">aFRR capacity bids</text>
+<rect x="576" y="168" width="192" height="96" rx="8" fill="#0d1117"/>
+<rect x="576" y="168" width="192" height="96" rx="8" fill="#1b1530" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="586" y="178" width="38" height="16" rx="2" fill="#a78bfa"/>
+<text x="605.0" y="189.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">MILP</text>
+<text x="672.0" y="216" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Gate-order day plan</text>
+<text x="672.0" y="236" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">aFRR MW · DA schedule</text>
+<text x="672.0" y="252" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">FCR share (3-market)</text>
+<rect x="824" y="168" width="176" height="96" rx="8" fill="#0d1117"/>
+<rect x="824" y="168" width="176" height="96" rx="8" fill="#0c2119" stroke="#34d399" stroke-width="1.4"/>
+<rect x="834" y="178" width="50" height="16" rx="2" fill="#34d399"/>
+<text x="859.0" y="189.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">REPLAY</text>
+<text x="912.0" y="216" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Delivery replay</text>
+<text x="912.0" y="236" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1 s FCR · aFRR merit</text>
+<text x="912.0" y="252" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">recovery 30 min ahead</text>
+<rect x="48" y="328" width="184" height="96" rx="8" fill="#0d1117"/>
+<rect x="48" y="328" width="184" height="96" rx="8" fill="#2a1a0e" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="58" y="338" width="57" height="16" rx="2" fill="#fb923c"/>
+<text x="86.5" y="349.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">OFFLINE</text>
+<text x="140.0" y="376" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Reward cache + fit</text>
+<text x="140.0" y="396" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">7×7 grid plans</text>
+<text x="140.0" y="412" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">replayed on past days</text>
+<rect x="304" y="328" width="200" height="96" rx="8" fill="#0d1117"/>
+<rect x="304" y="328" width="200" height="96" rx="8" fill="#2a1a0e" stroke="#fb923c" stroke-width="2.4"/>
+<rect x="314" y="338" width="25" height="16" rx="2" fill="#fb923c"/>
+<text x="326.5" y="349.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">RL</text>
+<text x="404.0" y="376" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">FQI day-end value</text>
+<text x="404.0" y="396" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">picks 1 of 7 end levels</text>
+<text x="404.0" y="412" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">from gate-time state</text>
+<rect x="824" y="328" width="176" height="96" rx="8" fill="#0d1117"/>
+<rect x="824" y="328" width="176" height="96" rx="8" fill="#0c2119" stroke="#34d399" stroke-width="1.4"/>
+<rect x="834" y="338" width="38" height="16" rx="2" fill="#34d399"/>
+<text x="853.0" y="349.5" fill="#0d1117" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">EVAL</text>
+<text x="912.0" y="376" fill="#e6edf3" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Ledger &amp; evaluation</text>
+<text x="912.0" y="396" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">net EUR/day</text>
+<text x="912.0" y="412" fill="#9da7b3" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">bootstrap · max-t</text>
+<text x="672.0" y="406" fill="#8b949e" font-size="11.5" font-weight="400" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-style="italic">three-market only: FCR share,</text>
+<text x="672.0" y="422" fill="#8b949e" font-size="11.5" font-weight="400" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-style="italic">net of delivery cost K per block</text>
+<line x1="24" y1="494" x2="1000" y2="494" stroke="#30363d" stroke-width="1"/>
+<rect x="58.39999999999998" y="504" width="22" height="14" rx="3" fill="#0f1c2e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="90.39999999999998" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Market data</text>
+<rect x="195.59999999999997" y="504" width="22" height="14" rx="3" fill="#0b2229" stroke="#22d3ee" stroke-width="1.6"/>
+<text x="227.59999999999997" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Learned forecasts</text>
+<rect x="376.0" y="504" width="22" height="14" rx="3" fill="#2a1a0e" stroke="#fb923c" stroke-width="1.6"/>
+<text x="408.0" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">RL layer</text>
+<rect x="491.6" y="504" width="22" height="14" rx="3" fill="#1b1530" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="523.6" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">MILP planning</text>
+<rect x="643.2" y="504" width="22" height="14" rx="3" fill="#0c2119" stroke="#34d399" stroke-width="1.6"/>
+<text x="675.2" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Replay &amp; ledger</text>
+<rect x="809.2" y="504" width="22" height="14" rx="3" fill="#0d1117" stroke="#9da7b3" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="841.2" y="515.5" fill="#e6edf3" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Offline / history</text>
+</svg>

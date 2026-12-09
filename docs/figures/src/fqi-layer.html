@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the FQI day-end value layer works</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff; color: #0f172a; padding: 2rem; }
+    .frame { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>How the FQI day-end value layer works</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1000 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fqi-layer-title fqi-layer-desc">
+<title id="fqi-layer-title">How the FQI day-end value layer works</title>
+<desc id="fqi-layer-desc">Each delivery day the gate-time state is scored by the fitted Q model for seven day-end levels, the best level is chosen and the MILP plans the day to it; once a year the Q model is refitted by fitted Q iteration on one-day replays of a 7 by 7 grid of MILP plans.</desc>
+<defs>
+<marker id="arrow-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#475569"/></marker>
+<marker id="arrow-rl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#ea580c"/></marker>
+<marker id="arrow-data" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"/></marker>
+<marker id="arrow-plan" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#7c3aed"/></marker>
+<marker id="arrow-replay" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#059669"/></marker>
+<marker id="arrow-ml" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#0891b2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="50" fill="#64748b" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.12em">EVERY DELIVERY DAY D, at the first gate</text>
+<text x="24" y="246" fill="#64748b" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.12em">OFFLINE  ·  refit once a year on labels up to 31 Oct of the previous year</text>
+<path d="M224,120 H286" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M484,120 H546" fill="none" stroke="#ea580c" stroke-width="2.0" marker-end="url(#arrow-rl)"/>
+<path d="M720,120 H782" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-plan)"/>
+<path d="M880.0,72 V68 Q880.0,60 872.0,60 H132.0 Q124.0,60 124.0,68 V70" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-muted)"/>
+<text x="872.0" y="50" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">chosen end level = next day&#x27;s planned start</text>
+<path d="M224,316 H286" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-rl)"/>
+<rect x="233.5" y="289" width="45" height="16" rx="2" fill="#ffffff"/>
+<text x="256.0" y="301.5" fill="#ea580c" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PLANS</text>
+<path d="M484,316 H546" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-rl)"/>
+<rect x="487.0" y="289" width="58" height="16" rx="2" fill="#ffffff"/>
+<text x="516.0" y="301.5" fill="#ea580c" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">REWARDS</text>
+<path d="M640,268 V232 Q640,224 632,224 H394.0 Q386.0,224 386.0,216 V170" fill="none" stroke="#ea580c" stroke-width="2.0" marker-end="url(#arrow-rl)"/>
+<rect x="461.0" y="197" width="104" height="16" rx="2" fill="#ffffff"/>
+<text x="513.0" y="209.5" fill="#ea580c" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FITTED Q MODEL</text>
+<rect x="24" y="72" width="200" height="96" rx="8" fill="#ffffff"/>
+<rect x="24" y="72" width="200" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="34" y="82" width="44" height="16" rx="2" fill="#2563eb"/>
+<text x="56.0" y="93.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">STATE</text>
+<text x="124.0" y="120" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Gate-time state</text>
+<text x="124.0" y="140" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">start level · calendar</text>
+<text x="124.0" y="156" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">7-day market means</text>
+<rect x="288" y="72" width="196" height="96" rx="8" fill="#ffffff"/>
+<rect x="288" y="72" width="196" height="96" rx="8" fill="#fff1e6" stroke="#ea580c" stroke-width="2.4"/>
+<rect x="298" y="82" width="18" height="16" rx="2" fill="#ea580c"/>
+<text x="307.0" y="93.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">Q</text>
+<text x="386.0" y="120" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Q-value per level</text>
+<text x="386.0" y="140" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">ExtraTrees × 3 seeds</text>
+<text x="386.0" y="156" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">mean of the seeds</text>
+<rect x="548" y="72" width="172" height="96" rx="8" fill="#ffffff"/>
+<rect x="548" y="72" width="172" height="96" rx="8" fill="#fff1e6" stroke="#ea580c" stroke-width="1.4"/>
+<rect x="558" y="82" width="50" height="16" rx="2" fill="#ea580c"/>
+<text x="583.0" y="93.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">ARGMAX</text>
+<text x="634.0" y="120" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Pick best level</text>
+<text x="634.0" y="140" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.15 … 1.85 MWh</text>
+<text x="634.0" y="156" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">7 levels</text>
+<rect x="784" y="72" width="192" height="96" rx="8" fill="#ffffff"/>
+<rect x="784" y="72" width="192" height="96" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="794" y="82" width="38" height="16" rx="2" fill="#7c3aed"/>
+<text x="813.0" y="93.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">MILP</text>
+<text x="880.0" y="120" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Plan day D to it</text>
+<text x="880.0" y="140" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">start → chosen end</text>
+<text x="880.0" y="156" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">then replayed</text>
+<rect x="24" y="268" width="200" height="96" rx="8" fill="#ffffff"/>
+<rect x="24" y="268" width="200" height="96" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="34" y="278" width="38" height="16" rx="2" fill="#7c3aed"/>
+<text x="53.0" y="289.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">MILP</text>
+<text x="124.0" y="316" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">7×7 grid plans</text>
+<text x="124.0" y="336" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">every start × end</text>
+<text x="124.0" y="352" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">level pair, each day</text>
+<rect x="288" y="268" width="196" height="96" rx="8" fill="#ffffff"/>
+<rect x="288" y="268" width="196" height="96" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<rect x="298" y="278" width="50" height="16" rx="2" fill="#059669"/>
+<text x="323.0" y="289.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">REPLAY</text>
+<text x="386.0" y="316" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">One-day replays</text>
+<text x="386.0" y="336" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">5 start gaps per plan</text>
+<text x="386.0" y="352" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">replay cash</text>
+<rect x="548" y="268" width="428" height="96" rx="8" fill="#ffffff"/>
+<rect x="548" y="268" width="428" height="96" rx="8" fill="#fff1e6" stroke="#ea580c" stroke-width="2.4"/>
+<rect x="558" y="278" width="31" height="16" rx="2" fill="#ea580c"/>
+<text x="573.5" y="289.5" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">FQI</text>
+<text x="762.0" y="316" fill="#0f172a" font-size="15" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Fitted Q iteration</text>
+<text x="762.0" y="336" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">30 iterations · discount 0.9 · ExtraTrees</text>
+<text x="762.0" y="352" fill="#475569" font-size="11.5" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">target: r + 0.9 · Q(next day, best level)</text>
+<text x="500" y="394" fill="#64748b" font-size="11.5" font-weight="400" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-style="italic">reward = replay cash of the day + change of stored energy × mean price × 0.95</text>
+<text x="500" y="411" fill="#64748b" font-size="11.5" font-weight="400" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-style="italic">next level picked at zero start gap, valued at the level nearest the actual gap; chain end: target r;  2023: fixed 1.00 MWh</text>
+<line x1="24" y1="438" x2="976" y2="438" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="194.2" y="448" width="22" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="226.2" y="459.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Market state</text>
+<rect x="338.6" y="448" width="22" height="14" rx="3" fill="#fff1e6" stroke="#ea580c" stroke-width="1.6"/>
+<text x="370.6" y="459.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">RL (FQI)</text>
+<rect x="454.20000000000005" y="448" width="22" height="14" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="486.20000000000005" y="459.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">MILP</text>
+<rect x="541.0" y="448" width="22" height="14" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="573.0" y="459.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Replay</text>
+<line x1="642.2" y1="455" x2="666.2" y2="455" stroke="#475569" stroke-width="3" stroke-dasharray="6,4"/>
+<text x="674.2" y="459.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">Offline / next day</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

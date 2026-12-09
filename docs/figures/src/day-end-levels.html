@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day-end levels chosen by the RL layer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff; color: #0f172a; padding: 2rem; }
+    .frame { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Day-end levels chosen by the RL layer</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="day-end-levels-title day-end-levels-desc">
+<title id="day-end-levels-title">Day-end levels chosen by the RL layer</title>
+<desc id="day-end-levels-desc">Share of planned days per year on which the RL layer chose each of the seven day-end energy levels, in both models; 2023 is the fixed 1.00 MWh fallback.</desc>
+<defs>
+<marker id="arrow-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#475569"/></marker>
+<marker id="arrow-rl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#ea580c"/></marker>
+<marker id="arrow-data" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"/></marker>
+<marker id="arrow-plan" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#7c3aed"/></marker>
+<marker id="arrow-replay" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#059669"/></marker>
+<marker id="arrow-ml" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#0891b2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="265.0" y="30" fill="#0f172a" font-size="14" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Two-market model  (aFRR + DA)</text>
+<text x="103.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.15</text>
+<text x="157.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.30</text>
+<text x="211.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.60</text>
+<text x="265.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.00</text>
+<text x="319.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.40</text>
+<text x="373.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.70</text>
+<text x="427.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.85</text>
+<text x="66" y="90.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2023</text>
+<rect x="78" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="132" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="186" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="240" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.960)"/>
+<text x="265.0" y="90.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">100%</text>
+<rect x="294" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="348" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="402" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<text x="462" y="90.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">365 d</text>
+<text x="66" y="134.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2024</text>
+<rect x="78" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.102)"/>
+<text x="103.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">5%</text>
+<rect x="132" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.286)"/>
+<text x="157.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">25%</text>
+<rect x="186" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.286)"/>
+<text x="211.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">25%</text>
+<rect x="240" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.321)"/>
+<text x="265.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">29%</text>
+<rect x="294" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.195)"/>
+<text x="319.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">15%</text>
+<rect x="348" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.065)"/>
+<text x="373.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1%</text>
+<rect x="402" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.065)"/>
+<text x="427.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1%</text>
+<text x="462" y="134.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">366 d</text>
+<text x="66" y="178.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2025</text>
+<rect x="78" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.141)"/>
+<text x="103.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">9%</text>
+<rect x="132" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.238)"/>
+<text x="157.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">20%</text>
+<rect x="186" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.230)"/>
+<text x="211.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">19%</text>
+<rect x="240" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.418)"/>
+<text x="265.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">40%</text>
+<rect x="294" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.156)"/>
+<text x="319.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">11%</text>
+<rect x="348" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.075)"/>
+<text x="373.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">2%</text>
+<rect x="402" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.062)"/>
+<text x="427.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">&lt;1%</text>
+<text x="462" y="178.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">365 d</text>
+<text x="66" y="222.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2026</text>
+<rect x="78" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.159)"/>
+<text x="103.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">11%</text>
+<rect x="132" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.132)"/>
+<text x="157.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">8%</text>
+<rect x="186" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.281)"/>
+<text x="211.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">25%</text>
+<rect x="240" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.482)"/>
+<text x="265.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">47%</text>
+<rect x="294" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.123)"/>
+<text x="319.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">7%</text>
+<rect x="348" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.068)"/>
+<text x="373.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1%</text>
+<rect x="402" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.074)"/>
+<text x="427.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">2%</text>
+<text x="462" y="222.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">326 d</text>
+<text x="265.0" y="262" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">day-end level (MWh)</text>
+<text x="753.0" y="30" fill="#0f172a" font-size="14" font-weight="650" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">Three-market model  (FCR + aFRR + DA)</text>
+<text x="591.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.15</text>
+<text x="645.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.30</text>
+<text x="699.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">0.60</text>
+<text x="753.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.00</text>
+<text x="807.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.40</text>
+<text x="861.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.70</text>
+<text x="915.0" y="54" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1.85</text>
+<text x="554" y="90.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2023</text>
+<rect x="566" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="620" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="674" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="728" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.960)"/>
+<text x="753.0" y="90.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">100%</text>
+<rect x="782" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="836" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="890" y="66" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<text x="950" y="90.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">365 d</text>
+<text x="554" y="134.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2024</text>
+<rect x="566" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.149)"/>
+<text x="591.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">10%</text>
+<rect x="620" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.247)"/>
+<text x="645.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">21%</text>
+<rect x="674" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.333)"/>
+<text x="699.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">30%</text>
+<rect x="728" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.326)"/>
+<text x="753.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">30%</text>
+<rect x="782" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.146)"/>
+<text x="807.0" y="134.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">10%</text>
+<rect x="836" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<rect x="890" y="110" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<text x="950" y="134.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">366 d</text>
+<text x="554" y="178.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2025</text>
+<rect x="566" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.099)"/>
+<text x="591.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">4%</text>
+<rect x="620" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.275)"/>
+<text x="645.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">24%</text>
+<rect x="674" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.230)"/>
+<text x="699.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">19%</text>
+<rect x="728" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.467)"/>
+<text x="753.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">45%</text>
+<rect x="782" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.124)"/>
+<text x="807.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">7%</text>
+<rect x="836" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.065)"/>
+<text x="861.0" y="178.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1%</text>
+<rect x="890" y="154" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<text x="950" y="178.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">365 d</text>
+<text x="554" y="222.0" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">2026</text>
+<rect x="566" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.115)"/>
+<text x="591.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">6%</text>
+<rect x="620" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.234)"/>
+<text x="645.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">19%</text>
+<rect x="674" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.259)"/>
+<text x="699.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">22%</text>
+<rect x="728" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.458)"/>
+<text x="753.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">44%</text>
+<rect x="782" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.129)"/>
+<text x="807.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">8%</text>
+<rect x="836" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.066)"/>
+<text x="861.0" y="222.5" fill="#0f172a" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">1%</text>
+<rect x="890" y="198" width="50" height="40" rx="3" fill="rgba(234,88,12,0.060)"/>
+<text x="950" y="222.0" fill="#64748b" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">326 d</text>
+<text x="753.0" y="262" fill="#475569" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">day-end level (MWh)</text>
+<text x="500" y="316" fill="#64748b" font-size="11.5" font-weight="400" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-style="italic">2023: no training labels yet, fixed 1.00 MWh fallback.  The MILP without the layer ends at 0.01-0.02 MWh on average.</text>
+<line x1="24" y1="342" x2="976" y2="342" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="367.8" y="352" width="22" height="14" rx="2" fill="rgba(234,88,12,0.75)"/>
+<text x="399.8" y="363.5" fill="#0f172a" font-size="12.5" font-weight="500" font-family="Geist, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="start">share of the year&#x27;s planned days</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

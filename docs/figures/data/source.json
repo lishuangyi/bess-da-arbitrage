@@ -1,0 +1,19 @@
+{
+ "path": "mid_bid_rid",
+ "k": 0,
+ "models": {
+  "two_market": {
+   "days": 1413,
+   "first": "2023-01-01",
+   "last": "2026-11-22",
+   "run_commit": "a5b5cc6"
+  },
+  "three_market": {
+   "days": 1413,
+   "first": "2023-01-01",
+   "last": "2026-11-22",
+   "run_commit": "a5b5cc6"
+  }
+ },
+ "written": "2026-12-09"
+}
